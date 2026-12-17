@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ፋሲል ጠቅላላ ሆስፒታል - ዌብሳይት እና ሲስተም</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <!-- ================= TOP NAVIGATION ================= -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-teal-600 text-white p-2.5 rounded-xl">
+                    <i class="fa-solid fa-hospital text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold text-slate-900 block leading-none">ፋሲል ጠቅላላ ሆስፒታል</span>
+                    <span class="text-xs text-teal-600 font-semibold">24/7 ድንገተኛ እና ልዩ ህክምና</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <label for="site-language" class="sr-only">Website language</label>
+                <select id="site-language" onchange="setLanguage(this.value)" class="border border-slate-300 rounded-lg px-2 py-2 text-sm font-semibold text-slate-700 bg-white" aria-label="Website language">
+                    <option value="am">አማርኛ</option>
+                    <option value="en">English</option>
+                </select>
+                <a href="tel:911" class="hidden sm:inline-flex items-center bg-red-100 text-red-700 px-3 py-2 rounded-lg text-xs font-bold animate-pulse">
+                    <i class="fa-solid fa-truck-medical mr-1.5"></i> ድንገተኛ፡ 911 / +251 911 00 00 00
+                </a>
+                <button onclick="switchMainView('website')" id="nav-web" class="bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-bold shadow transition">
+                    <i class="fa-solid fa-globe mr-1"></i> ዋና ገጽ (Website)
+                </button>
+                <button onclick="switchMainView('dashboard')" id="nav-dash" class="bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-bold shadow hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-gauge-high mr-1"></i> ሆስፒታል ዳሽቦርድ (Admin)
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 1. PUBLIC HOSPITAL WEBSITE (ለታካሚዎች የሚታይ ገጽ)                       -->
+    <!-- ===================================================================== -->
+    <div id="public-website">
+        
+        <!-- Hero Banner -->
+        <section class="bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-700 text-white py-16 px-4">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <span class="bg-teal-900/50 border border-teal-400/40 text-xs uppercase px-3 py-1 rounded-full font-semibold">
+                        ኢትዮጵያ • ዓለም አቀፍ ደረጃውን የጠበቀ ህክምና
+                    </span>
+                    <h1 class="text-3xl md:text-5xl font-bold mt-4 mb-4 leading-tight">ጤናዎ ከሁሉም በላይ ቅድሚያ ይሰጠዋል!</h1>
+                    <p class="text-teal-100 text-base md:text-lg mb-8">
+                        በስፔሻሊስት ዶክተሮች እና በዘመናዊ የምርመራ መሳሪያዎች የታገዘ የተሟላ የህክምና አገልግሎት። ወረፋ ሳይጠብቁ ቀጠሮዎን በኦንላይን ይያዙ።
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#appointment-section" class="bg-white text-teal-700 px-6 py-3.5 rounded-xl font-bold shadow-lg hover:bg-teal-50 transition">
+                            <i class="fa-solid fa-calendar-check mr-2"></i> ቀጠሮ ይያዙ (Book OPD)
+                        </a>
+                        <a href="#departments" class="bg-teal-800/70 border border-teal-400 text-white px-6 py-3.5 rounded-xl font-bold hover:bg-teal-800 transition">
+                            አገልግሎቶችን ይመልከቱ
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20">
+                    <h3 class="font-bold text-lg mb-4 border-b border-white/20 pb-2"><i class="fa-solid fa-clock mr-2"></i> ፈጣን መረጃ</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between"><span>ድንገተኛ አደጋ (Emergency):</span> <span class="font-bold bg-red-500 px-2 py-0.5 rounded">24 ሰዓት ክፍት</span></li>
+                        <li class="flex justify-between"><span>ውጭ ህሙማን (OPD):</span> <span class="font-bold">ሰኞ - እሁድ (2:00 - 2:00)</span></li>
+                        <li class="flex justify-between"><span>ላቦራቶሪ እና ፋርማሲ:</span> <span class="font-bold">24 ሰዓት ክፍት</span></li>
+                        <li class="flex justify-between"><span>ክፍት የህሙማን አልጋዎች:</span> <span id="hero-beds" class="font-bold text-yellow-300">12 አልጋዎች አሉ</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Hospital Departments -->
+        <section id="departments" class="max-w-7xl mx-auto py-16 px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900">የሆስፒታሉ ዋና ዋና ክፍሎች (Departments)</h2>
+                <p class="text-slate-600 mt-2">ሁሉንም የህክምና እና የምርመራ አገልግሎቶች በአንድ ጣሪያ ስር ያገኛሉ</p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dept 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-truck-medical"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">ድንገተኛ አደጋ (Emergency / ER)</h3>
+                    <p class="text-slate-600 text-sm">ለድንገተኛ ህመሞች እና አደጋዎች 24 ሰዓት ዝግጁ የሆነ የአምቡላንስ እና የህክምና ቡድን።</p>
+                </div>
+                <!-- Dept 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">ውጭ ህሙማን (OPD & Internal Medicine)</h3>
+                    <p class="text-slate-600 text-sm">የውስጥ ደዌ፣ የስኳር፣ የደም ግፊት እና ጠቅላላ ህክምና በስፔሻሊስት ዶክተሮች።</p>
+                </div>
+                <!-- Dept 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-baby-carriage"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">የእናቶች እና ሕፃናት (Maternity & Pediatrics)</h3>
+                    <p class="text-slate-600 text-sm">የቅድመ ወሊድ ክትትል፣ የወሊድ አገልግሎት፣ የሕፃናት ህክምና እና ክትባት።</p>
+                </div>
+                <!-- Dept 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">ዘመናዊ ላቦራቶሪ (Laboratory)</h3>
+                    <p class="text-slate-600 text-sm">ፈጣን እና ትክክለኛ የደም፣ የሽንት እና የሆርሞን ምርመራዎች በዘመናዊ ማሽኖች።</p>
+                </div>
+                <!-- Dept 5 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-x-ray"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">ራዲዮሎጂ (X-Ray, Ultrasound & CT)</h3>
+                    <p class="text-slate-600 text-sm">ዲጂታል ኤክስሬይ፣ 4D አልትራሳውንድ እና ሲቲ ስካን የምስል ምርመራዎች።</p>
+                </div>
+                <!-- Dept 6 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-pills"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">24 ሰዓት ፋርማሲ (Pharmacy)</h3>
+                    <p class="text-slate-600 text-sm">በሐኪም የታዘዙ ጥራታቸውን የጠበቁ መድኃኒቶች በተመጣጣኝ ዋጋ ይገኛሉ።</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctors Section -->
+        <section class="bg-white py-16 px-4 border-y border-slate-200">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900">የእኛ ስፔሻሊስት ዶክተሮች</h2>
+                    <p class="text-slate-600 mt-2">ልምድ ባላቸው ባለሙያዎች ይታከሙ</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-50 p-5 rounded-2xl text-center border border-slate-200">
+                        <div class="w-20 h-20 bg-teal-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-3 font-bold">ዶ/ር አ</div>
+                        <h4 class="font-bold text-lg">ዶ/ር አበበ ታደሰ</h4>
+                        <p class="text-teal-600 text-xs font-bold mb-2">የውስጥ ደዌ ስፔሻሊስት (Internist)</p>
+                        <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">ዛሬ ይገኛሉ</span>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl text-center border border-slate-200">
+                        <div class="w-20 h-20 bg-pink-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-3 font-bold">ዶ/ር ሳ</div>
+                        <h4 class="font-bold text-lg">ዶ/ር ሳራ መኮንን</h4>
+                        <p class="text-pink-600 text-xs font-bold mb-2">የማህፀንና ፅንስ ስፔሻሊስት (OB/GYN)</p>
+                        <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">ዛሬ ይገኛሉ</span>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl text-center border border-slate-200">
+                        <div class="w-20 h-20 bg-blue-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-3 font-bold">ዶ/ር ዳ</div>
+                        <h4 class="font-bold text-lg">ዶ/ር ዳዊት በቀለ</h4>
+                        <p class="text-blue-600 text-xs font-bold mb-2">የቀዶ ጥገና ስፔሻሊስት (Surgeon)</p>
+                        <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">ዛሬ ይገኛሉ</span>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl text-center border border-slate-200">
+                        <div class="w-20 h-20 bg-indigo-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-3 font-bold">ዶ/ር ሄ</div>
+                        <h4 class="font-bold text-lg">ዶ/ር ሄለን ግርማ</h4>
+                        <p class="text-indigo-600 text-xs font-bold mb-2">የሕፃናት ህክምና ስፔሻሊስት (Pediatrician)</p>
+                        <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">ዛሬ ይገኛሉ</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointment Booking Form -->
+        <section id="appointment-section" class="max-w-2xl mx-auto py-16 px-4">
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200">
+                <h2 class="text-2xl font-bold text-center text-slate-900 mb-2">የህክምና ቀጠሮ መመዝገቢያ (OPD Booking)</h2>
+                <p class="text-center text-slate-500 text-sm mb-6">መረጃዎን ይሙሉ፤ ወዲያውኑ ወደ ሆስፒታሉ ዳሽቦርድ ይላካል</p>
+                
+                <form onsubmit="createAppointment(event)" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-1">የታካሚ ሙሉ ስም</label>
+                            <input type="text" id="pat-name" required placeholder="ስም እና የአባት ስም" class="w-full border border-slate-300 p-3 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">ስልክ ቁጥር</label>
+                            <input type="tel" id="pat-phone" required placeholder="0911..." class="w-full border border-slate-300 p-3 rounded-lg">
+                        </div>
+                        <div>
+                            <label for="pat-language" class="block text-sm font-bold mb-1">የሚመርጡት ቋንቋ (Preferred language)</label>
+                            <select id="pat-language" class="w-full border border-slate-300 p-3 rounded-lg">
+                                <option value="am">አማርኛ (Amharic)</option>
+                                <option value="en">English (እንግሊዝኛ)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-1">የህክምና ክፍል (Department)</label>
+                            <select id="pat-dept" class="w-full border border-slate-300 p-3 rounded-lg">
+                                <option value="ውጭ ህሙማን (OPD)">ውጭ ህሙማን (OPD)</option>
+                                <option value="የእናቶች እና ሕፃናት (Maternity)">የእናቶች እና ሕፃናት (Maternity)</option>
+                                <option value="የቀዶ ጥገና (Surgery)">የቀዶ ጥገና (Surgery)</option>
+                                <option value="ላቦራቶሪ ምርመራ (Lab)">ላቦራቶሪ ምርመራ (Lab)</option>
+                                <option value="ራዲዮሎጂ (X-Ray/Ultrasound)">ራዲዮሎጂ (X-Ray/Ultrasound)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">የቀጠሮ ቀን</label>
+                            <input type="date" id="pat-date" required class="w-full border border-slate-300 p-3 rounded-lg">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1">የህመሙ ሁኔታ (አጭር ማብራሪያ)</label>
+                        <textarea id="pat-note" rows="2" placeholder="ለምሳሌ፡ ራስ ምታት፣ ምርመራ..." class="w-full border border-slate-300 p-3 rounded-lg"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-teal-600 text-white py-3.5 rounded-xl font-bold hover:bg-teal-700 transition shadow-md">
+                        ቀጠሮውን አረጋግጥ
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-slate-900 text-slate-300 py-10 px-4">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-3">ፋሲል ጠቅላላ ሆስፒታል</h4>
+                    <p>ዘመናዊ የህክምና አገልግሎት ለሁሉም ዜጋ በታማኝነት እና በጥራት እንሰጣለን።</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-3">አድራሻችን</h4>
+                    <p><i class="fa-solid fa-location-dot text-teal-400 mr-2"></i> ጎንደር / አዲስ አበባ፣ ኢትዮጵያ</p>
+                    <p class="mt-2"><i class="fa-solid fa-phone text-teal-400 mr-2"></i> +251 911 00 00 00</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-3">ፈጣን መገናኛ</h4>
+                    <a href="https://t.me/YourTelegramUsername" target="_blank" class="inline-block bg-teal-600 text-white px-4 py-2 rounded-lg font-bold">
+                        <i class="fa-brands fa-telegram mr-1"></i> በቴሌግራም ያግኙን
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HOSPITAL ADMIN DASHBOARD (የሆስፒታሉ ሙሉ መቆጣጠሪያ ዳሽቦርድ)             -->
+    <!-- ===================================================================== -->
+    <div id="admin-dashboard" class="hidden max-w-7xl mx-auto py-8 px-4">
+        
+        <!-- Top KPI Overview -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                <p class="text-slate-500 text-xs font-bold uppercase">ጠቅላላ ታካሚዎች (OPD)</p>
+                <h3 id="stat-patients" class="text-3xl font-bold text-teal-600 mt-1">0</h3>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                <p class="text-slate-500 text-xs font-bold uppercase">የተያዙ አልጋዎች (Inpatient)</p>
+                <h3 id="stat-beds" class="text-3xl font-bold text-blue-600 mt-1">8 / 20</h3>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                <p class="text-slate-500 text-xs font-bold uppercase">የላቦራቶሪ እና ፋርማሲ ትዕዛዝ</p>
+                <h3 id="stat-lab" class="text-3xl font-bold text-indigo-600 mt-1">0</h3>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                <p class="text-slate-500 text-xs font-bold uppercase">ጠቅላላ የሆስፒታል ገቢ (Billing)</p>
+                <h3 id="stat-revenue" class="text-3xl font-bold text-emerald-600 mt-1">0 ብር</h3>
+            </div>
+        </div>
+
+        <!-- Dashboard Sub-Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-4 mb-6">
+            <button onclick="switchDashTab('opd')" id="tab-opd" class="bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                1. የታካሚዎች ቀጠሮ (OPD & Reception)
+            </button>
+            <button onclick="switchDashTab('beds')" id="tab-beds" class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm font-bold">
+                2. የአልጋ ቁጥጥር (Inpatient Wards)
+            </button>
+            <button onclick="switchDashTab('lab')" id="tab-lab" class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm font-bold">
+                3. ላቦራቶሪ እና ፋርማሲ (Lab & Pharmacy)
+            </button>
+            <button onclick="switchDashTab('billing')" id="tab-billing" class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm font-bold">
+                4. ሂሳብ እና ክፍያ (Cashier / Billing)
+            </button>
+        </div>
+
+        <!-- TAB 1: OPD & APPOINTMENTS -->
+        <div id="content-opd" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold">የተመዘገቡ ታካሚዎች ዝርዝር</h3>
+                <button onclick="resetDemoData()" class="text-xs bg-red-50 text-red-600 px-3 py-1.5 rounded font-bold">ዳታውን አጽዳ</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 border-b">
+                            <th class="p-3">የታካሚ ስም</th>
+                            <th class="p-3">ስልክ</th>
+                            <th class="p-3">ቋንቋ</th>
+                            <th class="p-3">የህክምና ክፍል</th>
+                            <th class="p-3">ቀን</th>
+                            <th class="p-3">ሁኔታ (Status)</th>
+                            <th class="p-3">እርምጃ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="opd-table-body" class="divide-y"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 2: INPATIENT BED MANAGEMENT -->
+        <div id="content-beds" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+            <h3 class="text-lg font-bold mb-2">የውስጥ ህሙማን አልጋ ቁጥጥር (Wards & Beds)</h3>
+            <p class="text-sm text-slate-500 mb-6">አልጋውን ጠቅ በማድረግ "ክፍት" ወይም "የተያዘ" ማድረግ ይችላሉ</p>
+            <div id="beds-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4"></div>
+        </div>
+
+        <!-- TAB 3: LAB & PHARMACY -->
+        <div id="content-lab" class="hidden grid md:grid-cols-2 gap-6">
+            <!-- Lab Orders -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <h3 class="text-lg font-bold mb-4"><i class="fa-solid fa-microscope text-blue-600 mr-2"></i> የላቦራቶሪ ምርመራ መላኪያ</h3>
+                <form onsubmit="addLabOrder(event)" class="space-y-3 mb-4">
+                    <input type="text" id="lab-pat" required placeholder="የታካሚ ስም" class="w-full border p-2.5 rounded-lg text-sm">
+                    <select id="lab-test" class="w-full border p-2.5 rounded-lg text-sm">
+                        <option value="CBC (ሙሉ የደም ምርመራ) - 400 ብር">CBC (ሙሉ የደም ምርመራ) - 400 ብር</option>
+                        <option value="Urinalysis (የሽንት ምርመራ) - 200 ብር">Urinalysis (የሽንት ምርመራ) - 200 ብር</option>
+                        <option value="X-Ray (ራጅ ምርመራ) - 800 ብር">X-Ray (ራጅ ምርመራ) - 800 ብር</option>
+                        <option value="Ultrasound (አልትራሳውንድ) - 1,000 ብር">Ultrasound (አልትራሳውንድ) - 1,000 ብር</option>
+                    </select>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg text-sm font-bold">ምርመራ እዘዝ</button>
+                </form>
+                <ul id="lab-list" class="divide-y text-sm"></ul>
+            </div>
+
+            <!-- Pharmacy Inventory -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <h3 class="text-lg font-bold mb-4"><i class="fa-solid fa-pills text-emerald-600 mr-2"></i> የፋርማሲ መድኃኒት ክምችት</h3>
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="bg-slate-100"><th class="p-2">መድኃኒት</th><th class="p-2">ቀሪ ብዛት</th><th class="p-2">ዋጋ</th></tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        <tr><td class="p-2 font-bold">Amoxicillin 500mg</td><td class="p-2 text-green-600 font-bold">140 ፓኬት</td><td class="p-2">150 ብር</td></tr>
+                        <tr><td class="p-2 font-bold">Paracetamol 500mg</td><td class="p-2 text-green-600 font-bold">320 ፓኬት</td><td class="p-2">50 ብር</td></tr>
+                        <tr><td class="p-2 font-bold">Insulin Injection</td><td class="p-2 text-red-600 font-bold">12 ብቻ (አነስተኛ)</td><td class="p-2">650 ብር</td></tr>
+                        <tr><td class="p-2 font-bold">Ceftriaxone 1g</td><td class="p-2 text-green-600 font-bold">85 ፍሬ</td><td class="p-2">220 ብር</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 4: BILLING & CASHIER -->
+        <div id="content-billing" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+            <h3 class="text-lg font-bold mb-4"><i class="fa-solid fa-cash-register text-emerald-600 mr-2"></i> የክፍያ እና ደረሰኝ መመዝገቢያ (Billing)</h3>
+            <form onsubmit="addPayment(event)" class="grid sm:grid-cols-4 gap-3 mb-6">
+                <input type="text" id="bill-pat" required placeholder="የታካሚ ስም" class="border p-2.5 rounded-lg text-sm">
+                <input type="text" id="bill-desc" required placeholder="የአገልግሎት አይነት (ለምሳሌ፡ ካርድ እና ላቦራቶሪ)" class="border p-2.5 rounded-lg text-sm">
+                <input type="number" id="bill-amount" required placeholder="የገንዘብ መጠን (ብር)" class="border p-2.5 rounded-lg text-sm">
+                <button type="submit" class="bg-emerald-600 text-white rounded-lg font-bold text-sm py-2.5">ክፍያ መዝግብ</button>
+            </form>
+            <table class="w-full text-left text-sm border-collapse">
+                <thead>
+                    <tr class="bg-slate-100 border-b"><th class="p-3">ታካሚ</th><th class="p-3">አገልግሎት</th><th class="p-3">የተከፈለ ብር</th><th class="p-3">ሁኔታ</th></tr>
+                </thead>
+                <tbody id="billing-table" class="divide-y"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- ================= JAVASCRIPT SYSTEM LOGIC ================= -->
+    <script>
+        const amharicToEnglish = {
+            'ፋሲል ጠቅላላ ሆስፒታል': 'Fasil General Hospital',
+            '24/7 ድንገተኛ እና ልዩ ህክምና': '24/7 Emergency & Specialist Care',
+            'ድንገተኛ፡ 911 / +251 911 00 00 00': 'Emergency: 911 / +251 911 00 00 00',
+            'ዋና ገጽ (Website)': 'Home',
+            'ሆስፒታል ዳሽቦርድ (Admin)': 'Hospital Dashboard (Admin)',
+            'ኢትዮጵያ • ዓለም አቀፍ ደረጃውን የጠበቀ ህክምና': 'Ethiopia • International-Standard Care',
+            'ጤናዎ ከሁሉም በላይ ቅድሚያ ይሰጠዋል!': 'Your health comes first!',
+            'በስፔሻሊስት ዶክተሮች እና በዘመናዊ የምርመራ መሳሪያዎች የታገዘ የተሟላ የህክምና አገልግሎት። ወረፋ ሳይጠብቁ ቀጠሮዎን በኦንላይን ይያዙ።': 'Comprehensive care from specialist doctors using modern diagnostic equipment. Book your appointment online without waiting in line.',
+            'ቀጠሮ ይያዙ (Book OPD)': 'Book an Appointment',
+            'አገልግሎቶችን ይመልከቱ': 'View Services',
+            'ፈጣን መረጃ': 'Quick Information',
+            'ድንገተኛ አደጋ (Emergency):': 'Emergency:',
+            '24 ሰዓት ክፍት': 'Open 24 hours',
+            'ውጭ ህሙማን (OPD):': 'Outpatient Department (OPD):',
+            'ሰኞ - እሁድ (2:00 - 2:00)': 'Monday - Sunday (2:00 - 2:00)',
+            'ላቦራቶሪ እና ፋርማሲ:': 'Laboratory & Pharmacy:',
+            'ክፍት የህሙማን አልጋዎች:': 'Available beds:',
+            'የሆስፒታሉ ዋና ዋና ክፍሎች (Departments)': 'Our Main Departments',
+            'ሁሉንም የህክምና እና የምርመራ አገልግሎቶች በአንድ ጣሪያ ስር ያገኛሉ': 'Comprehensive medical and diagnostic services, all under one roof',
+            'ድንገተኛ አደጋ (Emergency / ER)': 'Emergency Room (ER)',
+            'ለድንገተኛ ህመሞች እና አደጋዎች 24 ሰዓት ዝግጁ የሆነ የአምቡላንስ እና የህክምና ቡድን።': 'Our ambulance and medical team are ready 24 hours a day for emergencies and accidents.',
+            'ውጭ ህሙማን (OPD & Internal Medicine)': 'Outpatient & Internal Medicine',
+            'የውስጥ ደዌ፣ የስኳር፣ የደም ግፊት እና ጠቅላላ ህክምና በስፔሻሊስት ዶክተሮች።': 'Specialist care for internal medicine, diabetes, blood pressure, and general health.',
+            'የእናቶች እና ሕፃናት (Maternity & Pediatrics)': 'Maternity & Pediatrics',
+            'የቅድመ ወሊድ ክትትል፣ የወሊድ አገልግሎት፣ የሕፃናት ህክምና እና ክትባት።': 'Prenatal care, delivery services, pediatric care, and vaccinations.',
+            'ዘመናዊ ላቦራቶሪ (Laboratory)': 'Modern Laboratory',
+            'ፈጣን እና ትክክለኛ የደም፣ የሽንት እና የሆርሞን ምርመራዎች በዘመናዊ ማሽኖች።': 'Fast and accurate blood, urine, and hormone tests using modern equipment.',
+            'ራዲዮሎጂ (X-Ray, Ultrasound & CT)': 'Radiology (X-Ray, Ultrasound & CT)',
+            'ዲጂታል ኤክስሬይ፣ 4D አልትራሳውንድ እና ሲቲ ስካን የምስል ምርመራዎች።': 'Diagnostic imaging with digital X-ray, 4D ultrasound, and CT scans.',
+            '24 ሰዓት ፋርማሲ (Pharmacy)': '24-Hour Pharmacy',
+            'በሐኪም የታዘዙ ጥራታቸውን የጠበቁ መድኃኒቶች በተመጣጣኝ ዋጋ ይገኛሉ።': 'Quality prescription medicines are available at fair prices.',
+            'የእኛ ስፔሻሊስት ዶክተሮች': 'Our Specialist Doctors',
+            'ልምድ ባላቸው ባለሙያዎች ይታከሙ': 'Care from experienced professionals',
+            'ዛሬ ይገኛሉ': 'Available today',
+            'ዶ/ር አ': 'Dr. A',
+            'ዶ/ር ሳ': 'Dr. S',
+            'ዶ/ር ዳ': 'Dr. D',
+            'ዶ/ር ሄ': 'Dr. H',
+            'ዶ/ር አበበ ታደሰ': 'Dr. Abebe Tadesse',
+            'ዶ/ር ሳራ መኮንን': 'Dr. Sara Mekonnen',
+            'ዶ/ር ዳዊት በቀለ': 'Dr. Dawit Bekele',
+            'ዶ/ር ሄለን ግርማ': 'Dr. Helen Girma',
+            'የውስጥ ደዌ ስፔሻሊስት (Internist)': 'Internal Medicine Specialist',
+            'የማህፀንና ፅንስ ስፔሻሊስት (OB/GYN)': 'Obstetrician-Gynecologist',
+            'የቀዶ ጥገና ስፔሻሊስት (Surgeon)': 'Surgeon',
+            'የሕፃናት ህክምና ስፔሻሊስት (Pediatrician)': 'Pediatrician',
+            'የህክምና ቀጠሮ መመዝገቢያ (OPD Booking)': 'Book a Medical Appointment',
+            'መረጃዎን ይሙሉ፤ ወዲያውኑ ወደ ሆስፒታሉ ዳሽቦርድ ይላካል': 'Complete the form to add your appointment to the hospital dashboard.',
+            'የታካሚ ሙሉ ስም': 'Patient full name',
+            'ስልክ ቁጥር': 'Phone number',
+            'የሚመርጡት ቋንቋ (Preferred language)': 'Preferred language',
+            'የህክምና ክፍል (Department)': 'Department',
+            'የቀጠሮ ቀን': 'Appointment date',
+            'የህመሙ ሁኔታ (አጭር ማብራሪያ)': 'Reason for visit (brief description)',
+            'ቀጠሮውን አረጋግጥ': 'Confirm Appointment',
+            'ዘመናዊ የህክምና አገልግሎት ለሁሉም ዜጋ በታማኝነት እና በጥራት እንሰጣለን።': 'We provide modern, reliable, quality healthcare for everyone.',
+            'አድራሻችን': 'Our Address',
+            'ጎንደር / አዲስ አበባ፣ ኢትዮጵያ': 'Gondar / Addis Ababa, Ethiopia',
+            'ፈጣን መገናኛ': 'Contact Us',
+            'በቴሌግራም ያግኙን': 'Message us on Telegram',
+            'ጠቅላላ ታካሚዎች (OPD)': 'Total Patients (OPD)',
+            'የተያዙ አልጋዎች (Inpatient)': 'Occupied Beds (Inpatient)',
+            'የላቦራቶሪ እና ፋርማሲ ትዕዛዝ': 'Lab & Pharmacy Orders',
+            'ጠቅላላ የሆስፒታል ገቢ (Billing)': 'Total Hospital Revenue',
+            '1. የታካሚዎች ቀጠሮ (OPD & Reception)': '1. Appointments (OPD & Reception)',
+            '2. የአልጋ ቁጥጥር (Inpatient Wards)': '2. Bed Management (Inpatient)',
+            '3. ላቦራቶሪ እና ፋርማሲ (Lab & Pharmacy)': '3. Laboratory & Pharmacy',
+            '4. ሂሳብ እና ክፍያ (Cashier / Billing)': '4. Payments & Billing',
+            'የተመዘገቡ ታካሚዎች ዝርዝር': 'Registered Patients',
+            'ዳታውን አጽዳ': 'Clear Demo Data',
+            'ቋንቋ': 'Language',
+            'የህክምና ክፍል': 'Department',
+            'ቀን': 'Date',
+            'ሁኔታ (Status)': 'Status',
+            'እርምጃ': 'Action',
+            'የውስጥ ህሙማን አልጋ ቁጥጥር (Wards & Beds)': 'Inpatient Bed Management',
+            'አልጋውን ጠቅ በማድረግ "ክፍት" ወይም "የተያዘ" ማድረግ ይችላሉ': 'Click a bed to mark it available or occupied.',
+            'የላቦራቶሪ ምርመራ መላኪያ': 'Create a Lab Order',
+            'የፋርማሲ መድኃኒት ክምችት': 'Pharmacy Inventory',
+            'መድኃኒት': 'Medicine',
+            'ቀሪ ብዛት': 'Stock',
+            'ዋጋ': 'Price',
+            'የክፍያ እና ደረሰኝ መመዝገቢያ (Billing)': 'Payments & Receipts',
+            'ታካሚ': 'Patient',
+            'አገልግሎት': 'Service',
+            'የተከፈለ ብር': 'Amount Paid',
+            'ሁኔታ': 'Status',
+            'ሁኔታ ቀይር': 'Change Status',
+            'የታካሚ ስም': 'Patient name',
+            'ስልክ': 'Phone',
+            'ላቦራቶሪ ምርመራ (Lab)': 'Laboratory (Lab)',
+            'ራዲዮሎጂ (X-Ray/Ultrasound)': 'Radiology (X-Ray/Ultrasound)',
+            'የእናቶች እና ሕፃናት (Maternity)': 'Maternity & Pediatrics',
+            'የቀዶ ጥገና (Surgery)': 'Surgery',
+            'ውጭ ህሙማን (OPD)': 'Outpatient (OPD)',
+            'የህመሙ ሁኔታ': 'Reason for visit',
+            'ክፍያ መዝግብ': 'Record Payment',
+            'ምርመራ እዘዝ': 'Create Lab Order',
+            'የአገልግሎት አይነት (ለምሳሌ፡ ካርድ እና ላቦራቶሪ)': 'Service (e.g. card and laboratory)',
+            'የገንዘብ መጠን (ብር)': 'Amount (ETB)',
+            'ክፍት (Available)': 'Available',
+            'የተያዘ (Occupied)': 'Occupied',
+            'ተከፍሏል': 'Paid',
+            'ስም እና የአባት ስም': 'First and last name',
+            '0911...': '0911...',
+            'ለምሳሌ፡ ራስ ምታት፣ ምርመራ...': 'For example: headache, check-up...',
+            'የድረ ገጹ ቋንቋ': 'Website language',
+            'CBC (ሙሉ የደም ምርመራ) - 400 ብር': 'CBC (Complete Blood Count) - 400 ETB',
+            'Urinalysis (የሽንት ምርመራ) - 200 ብር': 'Urinalysis - 200 ETB',
+            'X-Ray (ራጅ ምርመራ) - 800 ብር': 'X-Ray - 800 ETB',
+            'Ultrasound (አልትራሳውንድ) - 1,000 ብር': 'Ultrasound - 1,000 ETB',
+            '140 ፓኬት': '140 packs',
+            '320 ፓኬት': '320 packs',
+            '12 ብቻ (አነስተኛ)': 'Only 12 (low stock)',
+            '85 ፍሬ': '85 units',
+            '150 ብር': '150 ETB',
+            '50 ብር': '50 ETB',
+            '650 ብር': '650 ETB',
+            '220 ብር': '220 ETB',
+            'ሁሉንም ዳታ ወደ መጀመሪያው መመለስ ይፈልጋሉ?': 'Reset all demo data to its initial state?',
+            'Pending': 'በመጠባበቅ ላይ',
+            'Confirmed': 'ተረጋግጧል',
+            'Completed': 'ተጠናቋል'
+        };
+        const englishToAmharic = Object.entries(amharicToEnglish).reduce((result, [amharic, english]) => {
+            result[english] = amharic;
+            return result;
+        }, {});
+
+        function setLanguage(language) {
+            const translations = language === 'en' ? amharicToEnglish : englishToAmharic;
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let textNode;
+
+            while ((textNode = walker.nextNode())) {
+                if (!textNode.parentElement.closest('script, style')) {
+                    const text = textNode.nodeValue.trim();
+                    if (translations[text]) {
+                        textNode.nodeValue = textNode.nodeValue.replace(text, translations[text]);
+                    }
+                }
+            }
+
+            document.querySelectorAll('[placeholder], [aria-label]').forEach(element => {
+                ['placeholder', 'aria-label'].forEach(attribute => {
+                    const value = element.getAttribute(attribute);
+                    if (value && translations[value]) {
+                        element.setAttribute(attribute, translations[value]);
+                    }
+                });
+            });
+            document.documentElement.lang = language;
+            document.title = language === 'en'
+                ? 'Fasil General Hospital - Website and System'
+                : 'ፋሲል ጠቅላላ ሆስፒታል - ዌብሳይት እና ሲስተም';
+            document.getElementById('site-language').value = language;
+            localStorage.setItem('hosp_language', language);
+            updateHeroBeds();
+        }
+
+        // Initialize Default Data if Empty
+        let appointments = JSON.parse(localStorage.getItem('hosp_appointments')) || [
+            { id: 1, name: 'አበበ ከበደ', phone: '0911223344', dept: 'ውጭ ህሙማን (OPD)', date: '2026-11-19', status: 'Confirmed' },
+            { id: 2, name: 'ትዕግስት ኃይሉ', phone: '0922334455', dept: 'የእናቶች እና ሕፃናት (Maternity)', date: '2026-11-19', status: 'Pending' }
+        ];
+        let beds = JSON.parse(localStorage.getItem('hosp_beds')) || Array.from({length: 20}, (_, i) => ({
+            number: i + 1,
+            occupied: i < 8 // First 8 beds occupied
+        }));
+        let labOrders = JSON.parse(localStorage.getItem('hosp_labs')) || [
+            { id: 1, patient: 'አበበ ከበደ', test: 'CBC (ሙሉ የደም ምርመራ) - 400 ብር' }
+        ];
+        let payments = JSON.parse(localStorage.getItem('hosp_payments')) || [
+            { id: 1, patient: 'አበበ ከበደ', desc: 'የካርድ እና ምርመራ', amount: 650 }
+        ];
+
+        // Switch Main Website vs Dashboard
+        function switchMainView(view) {
+            if (view === 'website') {
+                document.getElementById('public-website').classList.remove('hidden');
+                document.getElementById('admin-dashboard').classList.add('hidden');
+            } else {
+                document.getElementById('public-website').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                updateAllDashboard();
+            }
+        }
+
+        // Switch Dashboard Tabs
+        function switchDashTab(tab) {
+            ['opd', 'beds', 'lab', 'billing'].forEach(t => {
+                document.getElementById('content-' + t).classList.add('hidden');
+                document.getElementById('tab-' + t).className = "bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm font-bold";
+            });
+            document.getElementById('content-' + tab).classList.remove('hidden');
+            document.getElementById('tab-' + tab).className = "bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-bold";
+        }
+
+        // Book Appointment from Public Website
+        function createAppointment(e) {
+            e.preventDefault();
+            const newApp = {
+                id: Date.now(),
+                name: document.getElementById('pat-name').value,
+                phone: document.getElementById('pat-phone').value,
+                language: document.getElementById('pat-language').value,
+                dept: document.getElementById('pat-dept').value,
+                date: document.getElementById('pat-date').value,
+                status: 'Pending'
+            };
+            appointments.push(newApp);
+            localStorage.setItem('hosp_appointments', JSON.stringify(appointments));
+            alert(document.documentElement.lang === 'en'
+                ? 'Your appointment has been booked. Open the Hospital Dashboard (Admin) to view it.'
+                : 'ቀጠሮዎ በተሳካ ሁኔታ ተመዝግቧል! ከላይ "ሆስፒታል ዳሽቦርድ (Admin)" የሚለውን ነክተው ይመልከቱ።');
+            e.target.reset();
+            document.getElementById('pat-language').value = localStorage.getItem('hosp_language') || 'am';
+            updateHeroBeds();
+        }
+
+        // Toggle Appointment Status
+        function toggleStatus(id) {
+            appointments = appointments.map(a => {
+                if (a.id === id) {
+                    a.status = a.status === 'Pending' ? 'Confirmed' : (a.status === 'Confirmed' ? 'Completed' : 'Pending');
+                }
+                return a;
+            });
+            localStorage.setItem('hosp_appointments', JSON.stringify(appointments));
+            updateAllDashboard();
+        }
+
+        // Toggle Bed Occupancy
+        function toggleBed(num) {
+            beds = beds.map(b => b.number === num ? { ...b, occupied: !b.occupied } : b);
+            localStorage.setItem('hosp_beds', JSON.stringify(beds));
+            updateAllDashboard();
+            updateHeroBeds();
+        }
+
+        // Add Lab Order
+        function addLabOrder(e) {
+            e.preventDefault();
+            labOrders.push({
+                id: Date.now(),
+                patient: document.getElementById('lab-pat').value,
+                test: document.getElementById('lab-test').value
+            });
+            localStorage.setItem('hosp_labs', JSON.stringify(labOrders));
+            e.target.reset();
+            updateAllDashboard();
+        }
+
+        // Add Payment
+        function addPayment(e) {
+            e.preventDefault();
+            payments.push({
+                id: Date.now(),
+                patient: document.getElementById('bill-pat').value,
+                desc: document.getElementById('bill-desc').value,
+                amount: Number(document.getElementById('bill-amount').value)
+            });
+            localStorage.setItem('hosp_payments', JSON.stringify(payments));
+            e.target.reset();
+            updateAllDashboard();
+        }
+
+        function updateHeroBeds() {
+            const freeBeds = beds.filter(b => !b.occupied).length;
+            document.getElementById('hero-beds').innerText = document.documentElement.lang === 'en'
+                ? freeBeds + ' beds available'
+                : freeBeds + ' ክፍት አልጋዎች አሉ';
+        }
+
+        function preferredLanguageLabel(language) {
+            const isEnglishSite = document.documentElement.lang === 'en';
+            return language === 'en'
+                ? (isEnglishSite ? 'English' : 'እንግሊዝኛ')
+                : (isEnglishSite ? 'Amharic' : 'አማርኛ');
+        }
+
+        function formatCurrency(amount) {
+            const currency = document.documentElement.lang === 'en' ? 'ETB' : 'ብር';
+            return amount.toLocaleString() + ' ' + currency;
+        }
+
+        // Render Everything in Dashboard
+        function updateAllDashboard() {
+            // Stats
+            document.getElementById('stat-patients').innerText = appointments.length;
+            const occupiedCount = beds.filter(b => b.occupied).length;
+            document.getElementById('stat-beds').innerText = `${occupiedCount} / ${beds.length}`;
+            document.getElementById('stat-lab').innerText = labOrders.length;
+            const totalRev = payments.reduce((sum, p) => sum + p.amount, 0);
+            document.getElementById('stat-revenue').innerText = formatCurrency(totalRev);
+
+            // OPD Table
+            const opdBody = document.getElementById('opd-table-body');
+            opdBody.innerHTML = appointments.map(a => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-bold">${a.name}</td>
+                    <td class="p-3">${a.phone}</td>
+                    <td class="p-3">${preferredLanguageLabel(a.language)}</td>
+                    <td class="p-3">${a.dept}</td>
+                    <td class="p-3">${a.date}</td>
+                    <td class="p-3">
+                        <span class="px-2 py-1 rounded text-xs font-bold ${a.status === 'Completed' ? 'bg-green-100 text-green-700' : (a.status === 'Confirmed' ? 'bg-blue-100 text-blue-700' : 'bg-yellow-100 text-yellow-700')}">
+                            ${a.status}
+                        </span>
+                    </td>
+                    <td class="p-3">
+                        <button onclick="toggleStatus(${a.id})" class="text-xs bg-slate-800 text-white px-2.5 py-1 rounded hover:bg-slate-700">ሁኔታ ቀይር</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Beds Grid
+            const bedsGrid = document.getElementById('beds-grid');
+            bedsGrid.innerHTML = beds.map(b => `
+                <div onclick="toggleBed(${b.number})" class="cursor-pointer p-4 rounded-xl border text-center transition ${b.occupied ? 'bg-red-50 border-red-200 text-red-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}">
+                    <i class="fa-solid fa-bed text-2xl mb-1"></i>
+                    <div class="font-bold text-sm">አልጋ #${b.number}</div>
+                    <div class="text-xs mt-1 font-semibold">${b.occupied ? 'የተያዘ (Occupied)' : 'ክፍት (Available)'}</div>
+                </div>
+            `).join('');
+
+            // Lab List
+            document.getElementById('lab-list').innerHTML = labOrders.map(l => `
+                <li class="py-2.5 flex justify-between">
+                    <span class="font-bold">${l.patient}</span>
+                    <span class="text-slate-600">${l.test}</span>
+                </li>
+            `).join('');
+
+            // Billing Table
+            document.getElementById('billing-table').innerHTML = payments.map(p => `
+                <tr>
+                    <td class="p-3 font-bold">${p.patient}</td>
+                    <td class="p-3">${p.desc}</td>
+                    <td class="p-3 font-bold text-emerald-600">${formatCurrency(p.amount)}</td>
+                    <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-xs font-bold">ተከፍሏል</span></td>
+                </tr>
+            `).join('');
+            setLanguage(document.documentElement.lang);
+        }
+
+        function resetDemoData() {
+            const message = document.documentElement.lang === 'en'
+                ? 'Reset all demo data to its initial state?'
+                : 'ሁሉንም ዳታ ወደ መጀመሪያው መመለስ ይፈልጋሉ?';
+            if(confirm(message)) {
+                ['hosp_appointments', 'hosp_beds', 'hosp_labs', 'hosp_payments'].forEach(key => localStorage.removeItem(key));
+                location.reload();
+            }
+        }
+
+        document.getElementById('pat-language').value = localStorage.getItem('hosp_language') || 'am';
+        const today = new Date();
+        document.getElementById('pat-date').min = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, '0'),
+            String(today.getDate()).padStart(2, '0')
+        ].join('-');
+        setLanguage(localStorage.getItem('hosp_language') || 'am');
+        updateHeroBeds();
+    </script>
+</body>
+</html>
